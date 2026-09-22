@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { ArrowDown, ArrowUp } from "lucide-react";
 
 function About() {
+  const [showMore, setShowMore] = useState(false);
+
   return (
     <section className="about section" id="about">
-
       <div className="section-number">
         01 / ABOUT
       </div>
@@ -43,14 +45,50 @@ function About() {
             complete digital experiences.
           </p>
 
-          <button className="text-button">
-            MORE ABOUT ME →
+          {/* Additional Content */}
+          <motion.div
+            initial={false}
+            animate={{
+              height: showMore ? "auto" : 0,
+              opacity: showMore ? 1 : 0
+            }}
+            style={{ overflow: "hidden" }}
+          >
+            <div className="about-more-content">
+
+              <p>
+                I focus on creating responsive interfaces that
+                are visually engaging while remaining simple and
+                intuitive to use.
+              </p>
+
+              <p>
+                I enjoy exploring new technologies, experimenting
+                with creative ideas and turning concepts into
+                functional digital products.
+              </p>
+
+            </div>
+          </motion.div>
+
+          <button
+            className="text-button"
+            onClick={() => setShowMore((prev) => !prev)}
+          >
+            {showMore ? (
+              <>
+                SHOW LESS <ArrowUp size={18} />
+              </>
+            ) : (
+              <>
+                MORE ABOUT ME <ArrowDown size={18} />
+              </>
+            )}
           </button>
 
         </motion.div>
 
       </div>
-
     </section>
   );
 }

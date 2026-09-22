@@ -45,29 +45,33 @@ function Services() {
   return (
     <section className="services section" id="services">
 
+      {/* SECTION NUMBER */}
       <div className="section-number">
-        02 / SERVICES
+        03 / SERVICES
       </div>
 
+      {/* HEADING */}
       <div className="services-heading">
-        <span className="small-title">
+        <p className="small-title">
           WHAT I DO
-        </span>
+        </p>
 
         <h2>
-          MY <span>SERVICES</span>
+          MY
+          <span> SERVICES</span>
         </h2>
       </div>
 
+      {/* SERVICES LIST */}
       <div className="services-list">
 
         {services.map((service, index) => (
-          <motion.div
+          <motion.article
             className="service-item"
             key={service.number}
             initial={{
               opacity: 0,
-              y: 35,
+              y: 50,
             }}
             whileInView={{
               opacity: 1,
@@ -78,15 +82,20 @@ function Services() {
               amount: 0.2,
             }}
             transition={{
-              duration: 0.7,
+              duration: 0.6,
               delay: index * 0.08,
+            }}
+            whileHover={{
+              x: 10,
             }}
           >
 
+            {/* NUMBER */}
             <span className="service-number">
               {service.number}
             </span>
 
+            {/* CONTENT */}
             <div className="service-main">
               <h3>{service.title}</h3>
 
@@ -95,11 +104,18 @@ function Services() {
               </p>
             </div>
 
-            <div className="service-arrow">
+            {/* ARROW */}
+            <motion.div
+              className="service-arrow"
+              whileHover={{
+                rotate: 45,
+                scale: 1.15,
+              }}
+            >
               <ArrowUpRight size={30} />
-            </div>
+            </motion.div>
 
-          </motion.div>
+          </motion.article>
         ))}
 
       </div>

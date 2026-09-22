@@ -6,7 +6,7 @@ function Contact() {
     <section className="contact section" id="contact">
 
       <div className="section-number">
-        05 / CONTACT
+        06 / CONTACT
       </div>
 
       <div className="contact-content">
@@ -26,40 +26,47 @@ function Contact() {
           Let's turn it into something amazing.
         </p>
 
+        {/* Email */}
         <a
-          href="mailto:amritasonaiya05@example.com"
+          href="mailto:amritasonaiya05@gmail.com"
           className="contact-email"
         >
-          amritasonaiya05@example.com
+          <span>amritasonaiya05@gmail.com</span>
           <ArrowUpRight size={28} />
         </a>
 
+        {/* Social Links */}
         <div className="social-links">
 
           {/* GitHub */}
           <a
-            href="https://github.com/"
+            href="https://github.com/amrita-05"
             target="_blank"
             rel="noreferrer"
+            aria-label="GitHub"
           >
             <span className="social-icon">GH</span>
-            GitHub
+            <span>GitHub</span>
           </a>
 
           {/* LinkedIn */}
           <a
-            href="https://linkedin.com/"
+            href="https://www.linkedin.com/in/amrita-sonaiya-388ba4283/"
             target="_blank"
             rel="noreferrer"
+            aria-label="LinkedIn"
           >
             <span className="social-icon">IN</span>
-            LinkedIn
+            <span>LinkedIn</span>
           </a>
 
           {/* Email */}
-          <a href="mailto:amritasonaiya05@example.com">
+          <a
+            href="mailto:amritasonaiya05@gmail.com"
+            aria-label="Email"
+          >
             <Mail size={20} />
-            Email
+            <span>Email</span>
           </a>
 
         </div>

@@ -36,10 +36,10 @@ const process = [
 
 function WorkProcess() {
   return (
-    <section className="process section">
+    <section className="process section" id="process">
 
       <div className="section-number">
-        03 / PROCESS
+        04 / PROCESS
       </div>
 
       <div className="process-header">
@@ -59,22 +59,37 @@ function WorkProcess() {
       <div className="process-list">
 
         {process.map((item, index) => (
-
           <motion.div
             className="process-item"
             key={item.number}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{
+              opacity: 0,
+              y: 50
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0
+            }}
+            viewport={{
+              once: true,
+              amount: 0.2
+            }}
             transition={{
               duration: 0.6,
               delay: index * 0.08
             }}
+            whileHover={{
+              y: -8
+            }}
           >
 
-            <span className="process-number">
-              {item.number}
-            </span>
+            <div className="process-top">
+              <span className="process-number">
+                {item.number}
+              </span>
+
+              <span className="process-line" />
+            </div>
 
             <h3>
               {item.title}
@@ -85,7 +100,6 @@ function WorkProcess() {
             </p>
 
           </motion.div>
-
         ))}
 
       </div>

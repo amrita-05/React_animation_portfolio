@@ -1,140 +1,109 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 
 function Hero() {
   return (
     <section className="hero" id="home">
 
-      {/* TOP */}
       <div className="hero-top">
         <span>PORTFOLIO</span>
         <span>2026</span>
       </div>
 
-      {/* MAIN TITLE */}
-      <div className="hero-content">
+      <div className="hero-title">
 
-        <div className="hero-title">
+        <motion.h1
+          initial={{ opacity: 0, y: 80 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9 }}
+        >
+          CREATIVE
+        </motion.h1>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-          >
-            CREATIVE
-          </motion.h1>
-
-          <motion.h1
-            className="outline-text"
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1,
-              delay: 0.12
-            }}
-          >
-            DEVELOPER
-          </motion.h1>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1,
-              delay: 0.24
-            }}
-          >
-            <span className="ampersand">&</span> DESIGNER
-          </motion.h1>
-
-        </div>
-
-        {/* DESCRIPTION */}
-        <motion.div
-          className="hero-description-new"
-          initial={{ opacity: 0, y: 25 }}
+        <motion.h1
+          className="outline-text"
+          initial={{ opacity: 0, y: 80 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: 0.8,
-            delay: 0.5
+            duration: 1,
+            delay: 0.15
           }}
         >
-          <p>
-            I build digital experiences
-            <br />
-            that blend creativity
-            <br />
-            with technology.
-          </p>
-        </motion.div>
+          DEVELOPER
+        </motion.h1>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 80 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 1,
+            delay: 0.3
+          }}
+        >
+          & DESIGNER
+        </motion.h1>
 
       </div>
 
+      <div className="hero-bottom">
 
-      {/* READ MORE CIRCLE */}
-      <motion.a
-        href="#about"
-        className="read-more-circle"
-        initial={{
-          opacity: 0,
-          scale: 0.85
-        }}
-        animate={{
-          opacity: 1,
-          scale: 1
-        }}
-        transition={{
-          duration: 1,
-          delay: 0.6
-        }}
-      >
-
-        <svg
-          className="circle-text"
-          viewBox="0 0 200 200"
+        <motion.div
+          className="hero-description"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.8,
+            delay: 0.45
+          }}
         >
+          <p>
+            I create digital experiences that combine
+            <strong> creativity, technology and design.</strong>
+          </p>
 
-          <defs>
-            <path
-              id="circlePath"
-              d="
-                M 100,100
-                m -73,0
-                a 73,73 0 1,1 146,0
-                a 73,73 0 1,1 -146,0
-              "
-            />
-          </defs>
+          <a
+            href="/Amrita_Sonaiya_Resume.pdf"
+            download="Amrita_Sonaiya_Resume.pdf"
+            className="resume-button"
+          >
+            <span>DOWNLOAD RESUME</span>
+            <Download size={17} />
+          </a>
+        </motion.div>
 
-          <text>
-            <textPath href="#circlePath">
-              SCROLL TO EXPLORE • SCROLL TO EXPLORE •
-            </textPath>
-          </text>
+        <motion.div
+          className="hero-avatar"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{
+            duration: 0.8,
+            delay: 0.55
+          }}
+        >
+          <div className="avatar-circle">
+            <span>AS</span>
+          </div>
 
-        </svg>
+          <div className="avatar-label">
+            <span>SCROLL</span>
+            <ArrowDown size={18} />
+          </div>
+        </motion.div>
 
-        <div className="read-more-center">
-          <span>READ MORE</span>
-          <ArrowUpRight size={28} />
-        </div>
-
-      </motion.a>
-
-
-      {/* LEFT SCROLL */}
-      <div className="scroll-indicator">
-
-        <span className="scroll-dot"></span>
-
-        <div className="scroll-line"></div>
-
-        <span className="scroll-text">
-          SCROLL
-        </span>
-
-        <ArrowDown size={20} />
+        <motion.a
+          href="#work"
+          className="hero-arrow"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{
+            duration: 0.8,
+            delay: 0.65
+          }}
+          aria-label="View selected work"
+        >
+          <ArrowUpRight size={30} />
+        </motion.a>
 
       </div>
 

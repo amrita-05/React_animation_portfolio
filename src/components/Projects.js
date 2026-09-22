@@ -34,7 +34,7 @@ function Projects() {
     <section className="projects section" id="work">
 
       <div className="section-number">
-        04 / SELECTED WORK
+        05 / SELECTED WORK
       </div>
 
       <div className="projects-heading">
@@ -54,7 +54,6 @@ function Projects() {
       <div className="projects-container">
 
         {projects.map((project, index) => (
-
           <motion.article
             className={`project-card ${project.className}`}
             key={project.number}
@@ -67,58 +66,61 @@ function Projects() {
               y: 0
             }}
             viewport={{
-              once: true
+              once: true,
+              amount: 0.15
             }}
             transition={{
               duration: 0.7,
               delay: index * 0.1
             }}
+            whileHover={{
+              y: -8
+            }}
           >
 
             <div className="project-top">
-
-              <span>
-                {project.number}
-              </span>
-
-              <span>
-                {project.category}
-              </span>
-
+              <span>{project.number}</span>
+              <span>{project.category}</span>
             </div>
 
             <div className="project-middle">
 
-              <div className="project-shape">
-                <span>
-                  {project.number}
-                </span>
-              </div>
+              <motion.div
+                className="project-shape"
+                whileHover={{
+                  rotate: 8,
+                  scale: 1.05
+                }}
+                transition={{
+                  duration: 0.3
+                }}
+              >
+                <span>{project.number}</span>
+              </motion.div>
 
             </div>
 
             <div className="project-bottom">
 
               <div>
-
-                <h3>
-                  {project.title}
-                </h3>
+                <h3>{project.title}</h3>
 
                 <p>
                   {project.description}
                 </p>
-
               </div>
 
-              <button className="project-button">
+              <button
+                className="project-button"
+                type="button"
+                aria-label={`View ${project.title} project`}
+              >
                 <ArrowUpRight size={28} />
               </button>
 
             </div>
 
           </motion.article>
-
         ))}
 
       </div>

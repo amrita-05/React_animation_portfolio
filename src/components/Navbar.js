@@ -11,37 +11,26 @@ function Navbar() {
   return (
     <nav className="navbar">
 
-      <a href="#home" className="logo">
+      <a href="#home" className="logo" onClick={closeMenu}>
         AMRITA<span>.</span>
       </a>
 
       <div className={`nav-links ${menuOpen ? "active" : ""}`}>
 
-        <a href="#home" onClick={closeMenu}>
-          Home
-        </a>
-
-        <a href="#about" onClick={closeMenu}>
-          About
-        </a>
-
-        <a href="#skills" onClick={closeMenu}>
-          Skills
-        </a>
-
-        <a href="#work" onClick={closeMenu}>
-          Work
-        </a>
-
-        <a href="#contact" onClick={closeMenu}>
-          Contact
-        </a>
+        <a href="#home" onClick={closeMenu}>Home</a>
+        <a href="#about" onClick={closeMenu}>About</a>
+        <a href="#skills" onClick={closeMenu}>Skills</a>
+        <a href="#services" onClick={closeMenu}>Services</a>
+        <a href="#work" onClick={closeMenu}>Work</a>
+        <a href="#contact" onClick={closeMenu}>Contact</a>
 
       </div>
 
       <button
         className="menu-btn"
-        onClick={() => setMenuOpen(!menuOpen)}
+        onClick={() => setMenuOpen((prev) => !prev)}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
       >
         {menuOpen ? <X size={25} /> : <Menu size={25} />}
       </button>

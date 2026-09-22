@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 const skills = [
   "React.js",
@@ -25,7 +26,9 @@ function Skills() {
       </div>
 
       <div className="skills-heading">
-        <p className="small-title">WHAT I DO</p>
+        <p className="small-title">
+          WHAT I DO
+        </p>
 
         <h2>
           MY
@@ -36,33 +39,49 @@ function Skills() {
       <div className="skills-list">
 
         {skills.map((skill, index) => (
-
           <motion.div
             className="skill-item"
             key={skill}
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={{
+              opacity: 0,
+              x: -60
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0
+            }}
+            viewport={{
+              once: true,
+              amount: 0.2
+            }}
             transition={{
               duration: 0.5,
-              delay: index * 0.05
+              delay: index * 0.06
+            }}
+            whileHover={{
+              x: 10
             }}
           >
 
-            <span>
-              0{index + 1}
+            <span className="skill-number">
+              {String(index + 1).padStart(2, "0")}
             </span>
 
             <h3>
               {skill}
             </h3>
 
-            <span className="skill-arrow">
-              ↗
-            </span>
+            <motion.span
+              className="skill-arrow"
+              whileHover={{
+                rotate: 45,
+                scale: 1.2
+              }}
+            >
+              <ArrowUpRight size={24} />
+            </motion.span>
 
           </motion.div>
-
         ))}
 
       </div>
